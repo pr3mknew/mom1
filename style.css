@@ -1,0 +1,67 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    background-color: #FADADD;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+#image-container {
+    margin-bottom: 20px;
+}
+
+/* Sorry container fade-in */
+#sorry-container {
+    display: none;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+#sorry-container.show {
+    display: block;
+    opacity: 1;
+}
+
+/* Sorry text styling */
+#sorry-text {
+    font-size: 28px;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    margin-top: 15px;
+}
+
+/*  Floating hearts */
+.heart {
+    position: fixed;
+    top: 100%;
+    color: #ff4d6d;
+    text-shadow: 0 0 10px rgba(255, 77, 109, 0.8);
+    pointer-events: none;
+    z-index: 9999;
+    transform-origin: center;
+    animation-name: floatUpDrift;
+    animation-timing-function: linear;
+}
+
+@keyframes floatUpDrift {
+    0% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(var(--drift)) translateY(-120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Final message styling */
+#final-text {
+    font-size: 36px;
+    color: #FB607F;
+}
